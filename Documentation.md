@@ -26,28 +26,26 @@ Note: a lot of the examples given below are based on the [Nerd Dinner](http://ne
 
 Any time you would use a literal string to refer to a view, T4MVC gives you a strongly typed alternative. e.g. suppose you have this code in a view:
 
-````
+```` c#
 <% Html.RenderPartial("DinnerForm"); %>
 ````
 This ugly `"DinnerForm"` literal string needs to go! Instead, you can now write:
 
-````
+```` c#
 <% Html.RenderPartial(MVC.Dinners.Views.DinnerForm); %>
 ````
 
 When you need to use a view name inside a controller, things get even easier. e.g. you can replace:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">return</span> View(<span style="color: #a31515;">"InvalidOwner"</span>);
-</pre>
-</div>
+```` c#
+return View("InvalidOwner");
+````
 
 by
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">return</span> View(Views.InvalidOwner);
-</pre>
-</div>
+```` c#
+return View(Views.InvalidOwner);
+````
 
 Note how you can omit the MVC.Dinners prefix, since this is implied by the fact that the code lives in the Dinners controller.
 
