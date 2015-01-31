@@ -55,17 +55,15 @@ Non-qualified view names can be used via the ViewNames property underneath the V
 
 Traditional "Magic String" Non-Qualified view:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">return</span> View(<span style="color: #a31515;">"Index"</span>);
-</pre>
-</div>
+```c#
+return View("Index");
+```
 
 T4MVC Non-Qualified view:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">return</span> View(Views.ViewNames.Index);
-</pre>
-</div>
+```c#
+return View(Views.ViewNames.Index);
+```
 
 ### 2.2 Referring to controller actions
 
@@ -77,19 +75,17 @@ Many MVC APIs follow a pattern where you need to pass three pieces of informatio
 
 All of this is typically done by passing literal strings for #1 and #2, and an anonymous object for #3, e.g.
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, <span style="color: #a31515;">"Delete"</span>, <span style="color: #a31515;">"Dinners"</span>, <span style="color: blue;">new</span> { id = Model.DinnerID }, <span style="color: blue;">null</span>)%&gt;
-</pre>
-</div>
+```c#
+<%= Html.ActionLink("Delete Dinner", "Delete", "Dinners", new { id = Model.DinnerID }, null)%>
+```
 
 Here, "Delete" and "Dinners" are clear literal strings that we'd like to get rid of. But that's not all, as the paramter name 'id' is as much of a problem as those other two. Even though it doesn&rsquo;t look like a literal string, it very much is one in disguise. Don&rsquo;t let those anonymous objects fool you!
 
 With T4MVC, you would instead write:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, MVC.Dinners.Delete(Model.DinnerID))%&gt;
-</pre>
-</div>
+```c#
+<%= Html.ActionLink("Delete Dinner", MVC.Dinners.Delete(Model.DinnerID))%>
+```
 
 Basically, we got rid of the three unwanted literal strings (&ldquo;Delete&rdquo;, "Dinners" and &ldquo;Id&rdquo;), and replaced them by a very natural looking method call to the controller action. Of course, this is not really calling the controller action, which would be very wrong here. But it&rsquo;s capturing the essence of method call, and turning it into the right route values.
 
@@ -99,43 +95,38 @@ One other great benefit of this approach is that you get full intellisense while
 
 In some situation, you may need to add extra values to the route that don&rsquo;t exist in the action method. You can do it as follows:
 
-<div style="color: black; background-color: white;">
-<pre>Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, MVC.Dinners.Delete(Model.DinnerID)
-    .AddRouteValue(<span style="color: #a31515;">"foo"</span>, 17))
-</pre>
-</div>
+```c#
+Html.ActionLink("Delete Dinner", MVC.Dinners.Delete(Model.DinnerID)
+    .AddRouteValue("foo", 17))
+```
 
 You can add multiple values this way using a fluent approach, e.g.
 
-<div style="color: black; background-color: white;">
-<pre>Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, MVC.Dinners.Delete(Model.DinnerID)
-    .AddRouteValue(<span style="color: #a31515;">"foo"</span>, 17)
-    .AddRouteValue(<span style="color: #a31515;">"bar"</span>, <span style="color: #a31515;">"abc"</span>))
-</pre>
-</div>
+```c#
+Html.ActionLink("Delete Dinner", MVC.Dinners.Delete(Model.DinnerID)
+    .AddRouteValue("foo", 17)
+    .AddRouteValue("bar", "abc"))
+```
 
 As an alternative for adding multiple values, you can write:
 
-<div style="color: black; background-color: white;">
-<pre>Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, MVC.Dinners.Delete(Model.DinnerID)
-    .AddRouteValues(<span style="color: blue;">new</span> { foo = 17, bar = <span style="color: #a31515;">"abc"</span>}))
-</pre>
-</div>
+```c#
+RedirectToAction(MVC.Home.MyAction().AddRouteValues(Request.QueryString));
+```
 
 Note that in some cases, you may want to omit the action method parameters from the route, possibly because they are meant to come from form data and not from the URL. For those cases, you can always use the parameter-less override that T4MVC generates (that part is not new), e.g.
 
-<div style="color: black; background-color: white;">
-<pre>Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, MVC.Dinners.Delete()
-    .AddRouteValues(<span style="color: blue;">new</span> { foo = 17, bar = <span style="color: #a31515;">"abc"</span>}))
-</pre>
-</div>
+```c#
+Html.ActionLink("Delete Dinner", MVC.Dinners.Delete()
+    .AddRouteValues(new { foo = 17, bar = "abc"}))
+```
 
 Now suppose you want to add all the current query string values to the route values produced by T4MVC. You can use the AddRouteValues() overload that takes a NameValueCollection. e.g.
 
-<div style="color: black; background-color: white;">
-<pre>RedirectToAction(MVC.Home.MyAction().AddRouteValues(Request.QueryString));
-</pre>
-</div>
+```c#
+Html.ActionLink("Delete Dinner", MVC.Dinners.Delete()
+    .AddRouteValues(new { foo = 17, bar = "abc"}))
+```
 
 This adds to the existing set of AddRouteValue/AddRouteValues fluent APIs to make it easier to deal with all kind different situations.
 
