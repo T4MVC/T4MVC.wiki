@@ -692,6 +692,19 @@ Two methods from the old settings file were moved into a new T4MVC.tt.hooks.t4 f
 
 ### 3.3 Miscellaneous tweaks
 
+#### Force include/exclude some controllers
+
+By default, T4MVC uses a heuristic to determine which controller it needs to process. This can be overridden using the [T4MVC] attribute, e.g.
+
+To force process a controller:
+
+    [T4MVC]
+
+To force ignore a controller:
+
+    [T4MVC(false)]
+
+
 #### Set SplitIntoMultipleFiles to false to generate a single file with everything
 
 <div style="color: black; background-color: white;">
