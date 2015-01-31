@@ -279,72 +279,61 @@ Same deal for Html.RenderAction.
 
 #### 2.3.1 Area name constants
 
-<div style="color: black; background-color: white;">
-<pre>MVC.CoolArea.Name
-</pre>
-</div>
+```c#
+MVC.CoolArea.Name
+```
 
 #### 2.3.2 Controller name constants
 
-<div style="color: black; background-color: white;">
-<pre>MVC.Home.Name
-</pre>
-</div>
+```c#
+MVC.Home.Name
+```
 
 #### 2.3.3 Action name constants
 
-<div style="color: black; background-color: white;">
-<pre>MVC.Home.ActionNames.Index
-</pre>
-</div>
+```c#
+MVC.Home.ActionNames.Index
+```
 
 #### 2.3.4 Parameter name constants
 
 Assuming a Home.MyAction action that takes a foo parameter, this evaluates to "foo":
 
-<div style="color: black; background-color: white;">
-<pre>MVC.Home.MyActionParams.foo
-</pre>
-</div>
-
-&nbsp;
+```c#
+MVC.Home.MyActionParams.foo
+```
 
 ### 2.4. Strongly typed links to script files and static resources
 
 T4MVC generates static helpers for your content files and script files. So instead of writing:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;img src=<span style="color: #a31515;">"/Content/nerd.jpg"</span> /&gt;
-</pre>
-</div>
+```c#
+<img src="/Content/nerd.jpg" />
+```
 
 You can write:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;img src=<span style="color: #a31515;">"&lt;%= Links.Content.nerd_jpg %&gt;"</span> /&gt;
-</pre>
-</div>
+```c#
+<img src="<%= Links.Content.nerd_jpg %>" />
+```
 
 Likewise, instead of
 
-<div style="color: black; background-color: white;">
-<pre>&lt;script src=<span style="color: #a31515;">"/Scripts/Map.js"</span> type=<span style="color: #a31515;">"text/javascript"</span>&gt;&lt;/script&gt;
-</pre>
-</div>
+```c#
+<script src="/Scripts/Map.js" type="text/javascript"></script>
+```
 
 You can write
 
-<div style="color: black; background-color: white;">
-<pre>&lt;script src=<span style="color: #a31515;">"&lt;%= Links.Scripts.Map_js %&gt;"</span> type=<span style="color: #a31515;">"text/javascript"</span>&gt;&lt;/script&gt;
-</pre>
-</div>
+```c#
+<script src="<%= Links.Scripts.Map_js %>" type="text/javascript"></script>
+```
 
 Additionally T4MVC also scans the Areas for content folders and create static helpers for these too. e.g. if you have an area called CustomerPortal with its own logo then it would look like the following:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;img src=<span style="color: #a31515;">"&lt;%= Links.Areas.CustomerPortal.Content.Logo_png %&gt;"</span> /&gt;
-</pre>
-</div>
+```c#
+<img src="<%= Links.Areas.CustomerPortal.Content.Logo_png %>" />
+```
 
 The obvious benefit is that you&rsquo;ll get a compile error if you ever move or rename your static resource, so you&rsquo;ll catch it earlier.
 
@@ -360,40 +349,37 @@ Starting from MVC4, one can define "bundles" of scripts and stylesheets which ar
 
 1. Add the following to your own code, which will extend T4MVC's static partial "Links.bundles.scripts" and "Links.bundles.styles" classes:
 
-<div style="color: black; background-color: white;">
-<pre>  <span style="color: blue;">namespace</span> Links {
-    <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">partial</span> <span style="color: blue;">class</span> bundles {
-      <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">partial</span> <span style="color: blue;">class</span> scripts {
-        <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">readonly</span> <span style="color: blue;">string</span> jquery = <span style="color: #a31515;">"~/scripts/jquery"</span>;
-        <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">readonly</span> <span style="color: blue;">string</span> jqueryui = <span style="color: #a31515;">"~/scripts/jqueryui"</span>;
+```c#
+  namespace Links {
+    public static partial class bundles {
+      public static partial class scripts {
+        public static readonly string jquery = "~/scripts/jquery";
+        public static readonly string jqueryui = "~/scripts/jqueryui";
       }
-      <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">partial</span> <span style="color: blue;">class</span> styles {
-        <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">readonly</span> <span style="color: blue;">string</span> bootstrap = <span style="color: #a31515;">"~/styles/boostrap"</span>;
-        <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">readonly</span> <span style="color: blue;">string</span> theme = <span style="color: #a31515;">"~/styles/theme"</span>;
-        <span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">readonly</span> <span style="color: blue;">string</span> common = <span style="color: #a31515;">"~/styles/common"</span>;
+      public static partial class styles {
+        public static readonly string bootstrap = "~/styles/boostrap";
+        public static readonly string theme = "~/styles/theme";
+        public static readonly string common = "~/styles/common";
       }
     }
   }
-</pre>
-</div>
+```
 
 Notice how the magic strings are now defined in one place only, and are thus easy to maintain.
 
 2. Use the following to add your bundles to the runtime:
 
-<div style="color: black; background-color: white;">
-<pre>  bundles.Add(<span style="color: blue;">new</span> ScriptBundle(Links.bundles.scripts.jquery).Include(<span style="color: #a31515;">"~/scripts/jquery-{version}.js"</span>));
-  bundles.Add(<span style="color: blue;">new</span> StyleBundle(Links.bundles.styles.bootstrap).Include(<span style="color: #a31515;">"~/styles/bootstrap*.css"</span>));
-</pre>
-</div>
+```c#
+  bundles.Add(new ScriptBundle(Links.bundles.scripts.jquery).Include("~/scripts/jquery-{version}.js"));
+  bundles.Add(new StyleBundle(Links.bundles.styles.bootstrap).Include("~/styles/bootstrap*.css"));
+```
 
 3. Use the following to use a bundle in a cshtml layout/view:
 
-<div style="color: black; background-color: white;">
-<pre>  @Scripts.Render(Links.bundles.scripts.jquery)
+```c#
+  @Scripts.Render(Links.bundles.scripts.jquery)
   @Styles.Render(Links.bundles.scripts.bootstrap)
-</pre>
-</div>
+```
 
 #### Support for Minified Javascript files
 
@@ -401,20 +387,18 @@ Minified javascript files are alternate version of the files that makes them as 
 
 T4MVC makes it automatic to use one vs. the other depending on the context. e.g. suppose you have:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;script src=<span style="color: #a31515;">"&lt;%= Links.Scripts.jquery_1_2_6_js %&gt;"</span> type=<span style="color: #a31515;">"text/javascript"</span>&gt;&lt;/script&gt;
-</pre>
-</div>
+```c#
+<script src="<%= Links.Scripts.jquery_1_2_6_js %>" type="text/javascript"></script>
+```
 
 You don&rsquo;t need to change anything to this line, but the token jquery_1_2_6_js will automatically point to either jquery-1.3.2.js or jquery-1.3.2.min.js depending on whether you&rsquo;re running in production. How does it know whether you&rsquo;re in production? It calls a method defined in T4MVC.tt.hooks.t4 which makes the decision. By default, it looks at whether debugging is enabled:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: green;">// Logic to determine if the app is running in production or dev environment</span>
-<span style="color: blue;">public</span> <span style="color: blue;">static</span> <span style="color: blue;">bool</span> IsProduction() { 
-    <span style="color: blue;">return</span> (HttpContext.Current != <span style="color: blue;">null</span> &amp;&amp; !HttpContext.Current.IsDebuggingEnabled); 
+```c#
+// Logic to determine if the app is running in production or dev environment
+public static bool IsProduction() { 
+    return (HttpContext.Current != null && !HttpContext.Current.IsDebuggingEnabled); 
 }
-</pre>
-</div>
+```
 
 But you can easily change this logic if you have a different way of determining &lsquo;production&rsquo;.
 
@@ -440,19 +424,17 @@ One of MVC 2's major new features is the support for breaking up a large applica
 
 T4MVC automatically works with your areas and makes them available in its object model. Here is an example:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, MVC.NerdDinner.Dinners.Delete(Model.DinnerID))%&gt;
-</pre>
-</div>
+```c#
+<%= Html.ActionLink("Delete Dinner", MVC.NerdDinner.Dinners.Delete(Model.DinnerID))%>
+```
 
 Notice how we refered to the controller as MVC.**NerdDinner**.Dinners. Note that if you happen to have a top level controller with the same name as the area, this naming pattern would cause a conflict. In that case, T4MVC appends 'Area' at the end of the area name to avoid the conflict. e.g. If you have both a Home area and a Home controller (top level), you would use MVC.Home**Area**.Hello to refer to the area.
 
 Optionally, if you set IncludeAreasToken to true in the settings.xml file, the naming scheme becomes:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Html.ActionLink(<span style="color: #a31515;">"Delete Dinner"</span>, MVC.Areas.NerdDinner.Dinners.Delete(Model.DinnerID))%&gt;
-</pre>
-</div>
+```c#
+<%= Html.ActionLink("Delete Dinner", MVC.Areas.NerdDinner.Dinners.Delete(Model.DinnerID))%>
+```
 
 Note that in this case, the conflict situation discussed above cannot occur. But this comes with a price as you end up with one more segment all the time. I'm debating whether to even keep this mode given that the default mode works quite well.
 
@@ -479,72 +461,68 @@ The "Feature Folders" convention is an alternative folder structure in which fil
 
 To enable this in ASP.NET MVC, you must create a custom ViewEngine that resolves the view paths correctly. Controllers aren't bound to a "Controllers"-folder anyway, so nothing must be changed for them. The ViewEngine could be implemented as follows:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">public</span> <span style="color: blue;">class</span> FeatureFolderViewEngine : RazorViewEngine
+```c#
+public class FeatureFolderViewEngine : RazorViewEngine
 {
-    <span style="color: blue;">public</span> FeatureFolderViewEngine()
+    public FeatureFolderViewEngine()
     {
-        <span style="color: green;">// {0} ActionName; {1} ControllerName; {2} AreaName</span>
+        // {0} ActionName; {1} ControllerName; {2} AreaName
 
-        AreaViewLocationFormats = <span style="color: blue;">new</span>[]
+        AreaViewLocationFormats = new[]
                                     {
-                                        <span style="color: #a31515;">"~/Areas/{2}/{1}/{0}.cshtml"</span>,
-                                        <span style="color: #a31515;">"~/Areas/{2}/SharedViews/{0}.cshtml"</span>, <span style="color: green;">// Replacement for "Views/Shared"</span>
+                                        "~/Areas/{2}/{1}/{0}.cshtml",
+                                        "~/Areas/{2}/SharedViews/{0}.cshtml", // Replacement for "Views/Shared"
                                     };
 
-        AreaMasterLocationFormats = <span style="color: blue;">new</span>[]
+        AreaMasterLocationFormats = new[]
                                     {
-                                        <span style="color: #a31515;">"~/Areas/{2}/{1}/{0}.cshtml"</span>,
-                                        <span style="color: #a31515;">"~/Areas/{2}/SharedViews/{0}.cshtml"</span>,
+                                        "~/Areas/{2}/{1}/{0}.cshtml",
+                                        "~/Areas/{2}/SharedViews/{0}.cshtml",
                                     };
 
-        AreaPartialViewLocationFormats = <span style="color: blue;">new</span>[]
+        AreaPartialViewLocationFormats = new[]
                                             {
-                                                <span style="color: #a31515;">"~/Areas/{2}/{1}/{0}.cshtml"</span>,
-                                                <span style="color: #a31515;">"~/Areas/{2}/SharedViews/{0}.cshtml"</span>,
+                                                "~/Areas/{2}/{1}/{0}.cshtml",
+                                                "~/Areas/{2}/SharedViews/{0}.cshtml",
                                             };
 
-        <span style="color: green;">// see System.Web.Mvc.RazorViewEngine for default settings if you want to have Controllers/Views in the root of your project</span>
-        ViewLocationFormats = <span style="color: blue;">new</span>[] { ... };
-        MasterLocationFormats = <span style="color: blue;">new</span>[] { ... };
-        PartialViewLocationFormats = <span style="color: blue;">new</span>[] { ... };
+        // see System.Web.Mvc.RazorViewEngine for default settings if you want to have Controllers/Views in the root of your project
+        ViewLocationFormats = new[] { ... };
+        MasterLocationFormats = new[] { ... };
+        PartialViewLocationFormats = new[] { ... };
 
-        FileExtensions = <span style="color: blue;">new</span>[] { <span style="color: #a31515;">"cshtml"</span> };
+        FileExtensions = new[] { "cshtml" };
     }
 }
-</pre>
-</div>
+```
 
 Starting with version 3.9.0, T4MVC supports this structure with the optional settings parameter **FeatureFolderAreas**. 
 
 If every area in your project follows this convention, you can set it to "*":
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">&lt;</span><span style="color: #a31515;">FeatureFolderAreas</span><span style="color: blue;">&gt;</span>
-  <span style="color: blue;">&lt;</span><span style="color: #a31515;">Area</span><span style="color: blue;">&gt;</span>*<span style="color: blue;">&lt;/</span><span style="color: #a31515;">Area</span><span style="color: blue;">&gt;</span>
-<span style="color: blue;">&lt;/</span><span style="color: #a31515;">FeatureFolderAreas</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```c#
+<FeatureFolderAreas>
+  <Area>*</Area>
+</FeatureFolderAreas>
+```
 
 If only certain areas follow this convention, you can specify them with separate Area-tags:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">&lt;</span><span style="color: #a31515;">FeatureFolderAreas</span><span style="color: blue;">&gt;</span>
-  <span style="color: blue;">&lt;</span><span style="color: #a31515;">Area</span><span style="color: blue;">&gt;</span>Forum<span style="color: blue;">&lt;/</span><span style="color: #a31515;">Area</span><span style="color: blue;">&gt;</span>
-  <span style="color: blue;">&lt;</span><span style="color: #a31515;">Area</span><span style="color: blue;">&gt;</span>Wiki<span style="color: blue;">&lt;/</span><span style="color: #a31515;">Area</span><span style="color: blue;">&gt;</span>
-<span style="color: blue;">&lt;/</span><span style="color: #a31515;">FeatureFolderAreas</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```c#
+<FeatureFolderAreas>
+  <Area>Forum</Area>
+  <Area>Wiki</Area>
+</FeatureFolderAreas>
+```
 
 Since T4MVC by default creates entries for every file within a Views-folder you have to exclude ".cs"-files. Otherwise you would also get a "Views"-entry for your controller or other classes within the folder. This file extension has been added to the settings file in v3.9.0! If it's not present in your project, you can add it as follows:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">&lt;</span><span style="color: #a31515;">ExcludedViewExtensions</span><span style="color: blue;">&gt;</span>
-  <span style="color: blue;">&lt;</span><span style="color: #a31515;">Extension</span><span style="color: blue;">&gt;</span>.cs<span style="color: blue;">&lt;/</span><span style="color: #a31515;">Extension</span><span style="color: blue;">&gt;</span>
-  <span style="color: green;">&lt;!-- ... --&gt;</span>
-<span style="color: blue;">&lt;/</span><span style="color: #a31515;">ExcludedViewExtensions</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```c#
+<ExcludedViewExtensions>
+  <Extension>.cs</Extension>
+  <!-- ... -->
+</ExcludedViewExtensions>
+```
 
 ### 2.6 Using T4MVC with AsyncController
 
@@ -558,33 +536,31 @@ When enabled any AsyncController with an **Async action will have two new method
 
 For example the following action in your controller
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">public</span> <span style="color: blue;">void</span> IndexAsync(<span style="color: blue;">long</span> id) 
+```c#
+public void IndexAsync(long id) 
 {
    ...
 }
 
-<span style="color: blue;">public</span> JsonResult IndexCompleted(Models.SomeModel model)
+public JsonResult IndexCompleted(Models.SomeModel model)
 {
-   <span style="color: blue;">return</span> <span style="color: blue;">this</span>.JSON(model);
+   return this.JSON(model);
 }
-</pre>
-</div>
+```
 
 would cause the following code to be generated by T4MVC
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">public</span> <span style="color: blue;">virtual</span> ActionResult Index() 
+```c#
+public virtual ActionResult Index() 
 {
    ...
 }
 
-<span style="color: blue;">public</span> <span style="color: blue;">virtual</span> ActionResult Index(<span style="color: blue;">long</span> id)
+public virtual ActionResult Index(long id)
 {
    ...
 }
-</pre>
-</div>
+```
 
 With this additional code you can use MVC.Controller.Action() to generate links, regardless if the action
 is Async or not, however, you cannot mix and match with the same method names, all must be either Async or not. 
@@ -597,63 +573,56 @@ When you download T4MVC, you not only get the main T4MVC.tt template, but you al
 
 By default T4MVC basically performs a .ToString() operation when adding objects to URLs (route values). It works great for value types and strings, but usually fails at complex objects. Model unbinders let you inject your custom logic into the process of serializing model to URL parameters. Say, you have the following action:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">public</span> ActionResult Profile(User user) {}
-<span style="color: blue;">public</span> <span style="color: blue;">class</span> User {
-  <span style="color: blue;">public</span> <span style="color: blue;">int</span> Id { <span style="color: blue;">get</span>; <span style="color: blue;">set</span>; }
-  <span style="color: blue;">public</span> <span style="color: blue;">string</span> Login { <span style="color: blue;">get</span>; <span style="color: blue;">set</span>; }
+```c#
+public ActionResult Profile(User user) {}
+public class User {
+  public int Id { get; set; }
+  public string Login { get; set; }
 }
-</pre>
-</div>
+```
 
 Here's the typical result of generating an URL for that action with T4MVC:
 
-<div style="color: black; background-color: white;">
-<pre>@Url.Action(MVC.Home.Profile(<span style="color: blue;">new</span> User {Id = 1})); <span style="color: green;">// -&gt; /Home/Profile?user=Mvc.HomeController.User</span>
-</pre>
-</div>
+```c#
+@Url.Action(MVC.Home.Profile(new User {Id = 1})); // -> /Home/Profile?user=Mvc.HomeController.User
+```
 
 If you'd like to get an URL like /Home/Profile?user=1 you could write a model unbinder, which should implement either IModelUnbinder or IModelUnbinder&lt;T&gt;:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">public</span> <span style="color: blue;">class</span> UserUnbinder : IModelUnbinder&lt;User&gt;
+```c#
+public class UserUnbinder : IModelUnbinder<User>
 {
-    <span style="color: blue;">public</span> <span style="color: blue;">void</span> UnbindModel(RouteValueDictionary routeValueDictionary, <span style="color: blue;">string</span> routeName, User user)
+    public void UnbindModel(RouteValueDictionary routeValueDictionary, string routeName, User user)
     {
-        <span style="color: blue;">if</span> (user != <span style="color: blue;">null</span>)
+        if (user != null)
             routeValueDictionary.Add(routeName, user.Id);
     }
 }
-</pre>
-</div>
+```
 
 and then inject it to T4MVC in Application_Start: 
 
-<div style="color: black; background-color: white;">
-<pre>ModelUnbinderHelpers.ModelUnbinders.Add(<span style="color: blue;">new</span> UserUnbinder());
-</pre>
-</div>
+```c#
+ModelUnbinderHelpers.ModelUnbinders.Add(new UserUnbinder());
+```
 
 After that you'll get exactly what described above:
 
-<div style="color: black; background-color: white;">
-<pre>@Url.Action(MVC.Home.Profile(<span style="color: blue;">new</span> User {Id = 1})); <span style="color: green;">// -&gt; /Home/Profile?user=1</span>
-</pre>
-</div>
+```c#
+@Url.Action(MVC.Home.Profile(new User {Id = 1})); // -> /Home/Profile?user=1
+```
 
 If you want T4MVC to serialize all the properties of the certain type to url parameters, built-in PropertiesUnbinder could help you do this:
 
-<div style="color: black; background-color: white;">
-<pre>ModelUnbinderHelpers.ModelUnbinders.Add(<span style="color: blue;">typeof</span>(User), <span style="color: blue;">new</span> PropertiesUnbinder());
-</pre>
-</div>
+```c#
+ModelUnbinderHelpers.ModelUnbinders.Add(typeof(User), new PropertiesUnbinder());
+```
 
 In this case you'll get:
 
-<div style="color: black; background-color: white;">
-<pre>@Url.Action(MVC.Home.Profile(<span style="color: blue;">new</span> User {Id = 1, Login = <span style="color: #a31515;">"test"</span> })); <span style="color: green;">// -&gt; /Home/Profile?user.Id=1&amp;user.Login=test</span>
-</pre>
-</div>
+```c#
+@Url.Action(MVC.Home.Profile(new User {Id = 1, Login = "test" })); // -> /Home/Profile?user.Id=1&user.Login=test
+```
 
 which will gently suit the default MVC model binder. T4MVC searches for unbinders through the base types and interfaces that the object implements.
 
@@ -680,86 +649,79 @@ To force ignore a controller:
 
 #### Set SplitIntoMultipleFiles to false to generate a single file with everything
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: green;">&lt;!-- If true,the template output will be split into multiple files. --&gt;</span>
-<span style="color: blue;">&lt;</span><span style="color: #a31515;">SplitIntoMultipleFiles</span><span style="color: blue;">&gt;</span>true<span style="color: blue;">&lt;/</span><span style="color: #a31515;">SplitIntoMultipleFiles</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```xml
+<!-- If true,the template output will be split into multiple files. -->
+<SplitIntoMultipleFiles>true</SplitIntoMultipleFiles>
+```
 
 #### Use HelpersPrefix to change the MVC prefix of the generated classes
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: green;">&lt;!-- The prefix used for things like MVC.Dinners.Name and MVC.Dinners.Delete(Model.DinnerID) --&gt;</span>
-<span style="color: blue;">&lt;</span><span style="color: #a31515;">HelpersPrefix</span><span style="color: blue;">&gt;</span>MVC<span style="color: blue;">&lt;/</span><span style="color: #a31515;">HelpersPrefix</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```xml
+<!-- The prefix used for things like MVC.Dinners.Name and MVC.Dinners.Delete(Model.DinnerID) -->
+<HelpersPrefix>MVC</HelpersPrefix>
+```
 
 #### Use ControllersFolder and ViewsRootFolder to rename the Controllers and Views folders
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: green;">&lt;!-- The folder under the project that contains the controllers --&gt;</span>
-<span style="color: blue;">&lt;</span><span style="color: #a31515;">ControllersFolder</span><span style="color: blue;">&gt;</span>Controllers<span style="color: blue;">&lt;/</span><span style="color: #a31515;">ControllersFolder</span><span style="color: blue;">&gt;</span>
+```xml
+<!-- The folder under the project that contains the controllers -->
+<ControllersFolder>Controllers</ControllersFolder>
 
-<span style="color: green;">&lt;!-- The folder under the project that contains the views --&gt;</span>
-<span style="color: blue;">&lt;</span><span style="color: #a31515;">ViewsRootFolder</span><span style="color: blue;">&gt;</span>Views<span style="color: blue;">&lt;/</span><span style="color: #a31515;">ViewsRootFolder</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+<!-- The folder under the project that contains the views -->
+<ViewsRootFolder>Views</ViewsRootFolder>
+```
 
 #### Use LinksNamespace the generated links' namespace
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: green;">&lt;!-- The namespace that the links are generated in (e.g. "Links", as in Links.Content.nerd_jpg) --&gt;</span>
-<span style="color: blue;">&lt;</span><span style="color: #a31515;">LinksNamespace</span><span style="color: blue;">&gt;</span>Links<span style="color: blue;">&lt;/</span><span style="color: #a31515;">LinksNamespace</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```xml
+<!-- The namespace that the links are generated in (e.g. "Links", as in Links.Content.nerd_jpg) -->
+<LinksNamespace>Links</LinksNamespace>
+```
 
 #### Use StaticFilesFolders to tweak the list of folders from which links are generated
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: green;">&lt;!-- Folders containing static files for which links are generated (e.g. Links.Scripts.Map_js) --&gt;</span>
-<span style="color: blue;">&lt;</span><span style="color: #a31515;">StaticFilesFolders</span><span style="color: blue;">&gt;</span>
-    <span style="color: blue;">&lt;</span><span style="color: #a31515;">FileFolder</span><span style="color: blue;">&gt;</span>Scripts<span style="color: blue;">&lt;/</span><span style="color: #a31515;">FileFolder</span><span style="color: blue;">&gt;</span>
-    <span style="color: blue;">&lt;</span><span style="color: #a31515;">FileFolder</span><span style="color: blue;">&gt;</span>Content<span style="color: blue;">&lt;/</span><span style="color: #a31515;">FileFolder</span><span style="color: blue;">&gt;</span>
-<span style="color: blue;">&lt;/</span><span style="color: #a31515;">StaticFilesFolders</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```xml
+<!-- Folders containing static files for which links are generated (e.g. Links.Scripts.Map_js) -->
+<StaticFilesFolders>
+    <FileFolder>Scripts</FileFolder>
+    <FileFolder>Content</FileFolder>
+</StaticFilesFolders>
+```
 
 #### Use GenerateParamsAsConstantsForActionMethods to generate constants instead of static classes for parameter names. This lets you use them in attributes.
 
-<div style="color: black; background-color: white;">
-<pre>  <span style="color: green;">&lt;!--The true the parameter name class will be generated as constants (allowing use in attributes).  This is the suggested way to do this.  However, if you used T4MVC Params before and referenced them outside the controller, your references will need to change from MVC.User.MyActionParams   to MVC.UserController.MyActionParams.  --&gt;</span>  <span style="color: blue;">&lt;</span><span style="color: #a31515;">GenerateParamsAsConstantsForActionMethods</span><span style="color: blue;">&gt;</span>True<span style="color: blue;">&lt;/</span><span style="color: #a31515;">GenerateParamsAsConstantsForActionMethods</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
+```xml
+<!--The true the parameter name class will be generated as constants (allowing use in attributes).  This is the suggested way to do this.  However, if you used T4MVC Params before and referenced them outside the controller, your references will need to change from MVC.User.MyActionParams   to MVC.UserController.MyActionParams.  -->
+<GenerateParamsAsConstantsForActionMethods>True</GenerateParamsAsConstantsForActionMethods>
+```
 
 #### Customize Action values
 
 The generated T4MVC_[ControllerClass](/wikipage?title=ControllerClass&amp;referringTitle=Documentation "ControllerClass&amp;referringTitle=Documentation") classes are now partial classes so you can extend and customize the values returned from MVC.Controller.Action() calls. In this class, for each overridden method a partial method call is available, if you implement that partial you have the ability to modify the the action values before they are returned.
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">partial</span> T4MVC_SomeController
+```c#
+partial T4MVC_SomeController
 {
-    <span style="color: blue;">partial</span> <span style="color: blue;">void</span> SomeAction(T4MVC_System_Web_Mvc_ActionResult callInfo)
+    partial void SomeAction(T4MVC_System_Web_Mvc_ActionResult callInfo)
     {
-        callInfo.RouteValues[<span style="color: #a31515;">"other"</span>] = 1;
+        callInfo.RouteValues["other"] = 1;
     }
 }
-</pre>
-</div>
+```
 
 Also, the parameterless methods are not virtual so they can be overridden in the partial as well.
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">partial</span> T4MVC_SomeController
+```c#
+partial T4MVC_SomeController
 {
-    <span style="color: blue;">public</span> <span style="color: blue;">override</span> ActionResult SomeAction()
+    public override ActionResult SomeAction()
     {
-        <span style="color: blue;">var</span> callInfo = <span style="color: blue;">base</span>.SomeAction();
-        callInfo.GetRouteValueDictionary()[<span style="color: #a31515;">"other"</span>] = 1;
-        <span style="color: blue;">return</span> callInfo;
+        var callInfo = base.SomeAction();
+        callInfo.GetRouteValueDictionary()["other"] = 1;
+        return callInfo;
     }
 }
-</pre>
-</div>
+```
 
 ## 4. Related resources
 
