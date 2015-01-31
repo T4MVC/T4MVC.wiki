@@ -140,10 +140,9 @@ Ok, we just covered that one above.
 
 #### 2.2.2 Url.Action
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Url.Action(MVC.Dinners.Delete(Model.DinnerID))%&gt;
-</pre>
-</div>
+```c#
+<%= Url.Action(MVC.Dinners.Delete(Model.DinnerID))%>
+```
 
 #### 2.2.2a Url.JavaScriptReplacableUrl
 
@@ -152,21 +151,19 @@ Two use cases for the above.
 **1st Use Case:**
 If you have an action you want to call from javascript like this:
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Url.Action(MVC.Dinners.Display(Model.DinnerID))%&gt;
-</pre>
-</div>
+```c#
+<%= Url.Action(MVC.Dinners.Display(Model.DinnerID))%>
+```
 
 Odds are you want to get the Model.DinnerID from a javascript variable. So you end up with
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">var</span> myUrl=&lt;%= Url.Action(MVC.Dinners.Display())%&gt;
-<span style="color: green;">//myUrl will be  /Dinners/Display</span>
-<span style="color: blue;">var</span> myFinalUrl=myUrl+<span style="color: #a31515;">"/"</span>+dinnerId;   <span style="color: green;">///Dinners/Display/12</span>
-<span style="color: green;">//or does it look like </span>
-<span style="color: blue;">var</span> myFinalUrl=myUrl+<span style="color: #a31515;">"?dinnerID"</span>+dinnerId;  <span style="color: green;">///Dinners/Display?dinnerId=12</span>
-</pre>
-</div>
+```c#
+var myUrl=<%= Url.Action(MVC.Dinners.Display())%>
+//myUrl will be  /Dinners/Display
+var myFinalUrl=myUrl+"/"+dinnerId;   ///Dinners/Display/12
+//or does it look like 
+var myFinalUrl=myUrl+"?dinnerID"+dinnerId;  ///Dinners/Display?dinnerId=12
+```
 
 The issue is you are not sure how to compose the URL and if it changes, this will silently break.
 
@@ -176,10 +173,9 @@ For the above action in your routing table you created a route like:
 
 Now, if you do the same scenario above:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">var</span> myUrl=&lt;%= Url.Action(MVC.Dinners.Display())%&gt;
-</pre>
-</div>
+```c#
+var myUrl=<%= Url.Action(MVC.Dinners.Display())%>
+```
 
 The route will not be found - because there is not a route match (since dinnerId was not provided).
 
@@ -189,76 +185,65 @@ In the routing table you add:
 "Dinners/Display/{dinnerId}" - (constrain dinnerId if you want)
 **Note: You must define a specific route for JavaScriptReplacableUrl to work like this - it cannot work with 'default routes'. If it cannot find a matching route it behaves like Url.Action().**
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">var</span> myUrl=&lt;%= Url.JavaScriptReplacableUrl(MVC.Dinners.Display())%&gt;
-<span style="color: green;">//myUrl will be Dinners/Display/{dinnerId} </span>
-<span style="color: blue;">var</span> myFinalUrl=myUrl.replace(<span style="color: #a31515;">"{dinnerId}"</span>, dinnerId);   <span style="color: green;">//this will have whatever route shape you defined in routing table!</span>
-</pre>
-</div>
+```c#
+var myUrl=<%= Url.JavaScriptReplacableUrl(MVC.Dinners.Display())%>
+//myUrl will be Dinners/Display/{dinnerId} 
+var myFinalUrl=myUrl.replace("{dinnerId}", dinnerId);   //this will have whatever route shape you defined in routing table!
+```
 
 Note you can use the parameter name constants from T4MVC (and that will give you compile time checking for parameter name changes:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">var</span> myFinalUrl=myUrl.replace(<span style="color: #a31515;">"{"</span>+MVC.Dinners.DisplayParams.dinnerId+<span style="color: #a31515;">"}"</span>, dinnerId);   <span style="color: green;">//this will have whatever route shape you defined </span>
-</pre>
-</div>
-
-&nbsp;
+```c#
+var myFinalUrl=myUrl.replace("{"+MVC.Dinners.DisplayParams.dinnerId+"}", dinnerId);   //this will have whatever route shape you defined 
+```
 
 #### 2.2.3 Ajax.ActionLink
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Ajax.ActionLink( <span style="color: #a31515;">"RSVP for this event"</span>,
-                     <span style="color: #a31515;">"Register"</span>, <span style="color: #a31515;">"RSVP"</span>,
-                     <span style="color: blue;">new</span> { id=Model.DinnerID }, 
-                     <span style="color: blue;">new</span> AjaxOptions { UpdateTargetId=<span style="color: #a31515;">"rsvpmsg"</span>, OnSuccess=<span style="color: #a31515;">"AnimateRSVPMessage"</span> }) %&gt;
-</pre>
-</div>
-
+```c#
+<%= Ajax.ActionLink( "RSVP for this event",
+                     "Register", "RSVP",
+                     new { id=Model.DinnerID },
+                     new AjaxOptions { UpdateTargetId="rsvpmsg", OnSuccess="AnimateRSVPMessage" }) %>
+```
 becomes
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Ajax.ActionLink( <span style="color: #a31515;">"RSVP for this event"</span>,
+```c#
+<%= Ajax.ActionLink( "RSVP for this event",
                      MVC.RSVP.Register(Model.DinnerID),
-                     <span style="color: blue;">new</span> AjaxOptions { UpdateTargetId=<span style="color: #a31515;">"rsvpmsg"</span>, OnSuccess=<span style="color: #a31515;">"AnimateRSVPMessage"</span> }) %&gt;
-</pre>
-</div>
+                     new AjaxOptions { UpdateTargetId="rsvpmsg", OnSuccess="AnimateRSVPMessage" }) %>
+```
 
 #### 2.2.4 RedirectToAction (in controller code)
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">return</span> RedirectToAction(<span style="color: #a31515;">"Details"</span>, <span style="color: blue;">new</span> { id = dinner.DinnerID });
-</pre>
-</div>
+```c#
+return RedirectToAction("Details", new { id = dinner.DinnerID });
+```
 
 becomes
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">return</span> RedirectToAction(MVC.Dinners.Details(dinner.DinnerID));
-</pre>
-</div>
+```c#
+return RedirectToAction(MVC.Dinners.Details(dinner.DinnerID));
+```
 
 #### 2.2.5 routes.MapRoute (typically in global.asax)
 
-<div style="color: black; background-color: white;">
-<pre>routes.MapRoute(
-    <span style="color: #a31515;">"UpcomingDinners"</span>, 
-    <span style="color: #a31515;">"Dinners/Page/{page}"</span>, 
-    <span style="color: blue;">new</span> { controller = <span style="color: #a31515;">"Dinners"</span>, action = <span style="color: #a31515;">"Index"</span> }
+```c#
+routes.MapRoute(
+    "UpcomingDinners",
+    "Dinners/Page/{page}",
+    new { controller = "Dinners", action = "Index" }
 );
-</pre>
-</div>
+```
 
 becomes
 
-<div style="color: black; background-color: white;">
-<pre>routes.MapRoute(
-    <span style="color: #a31515;">"UpcomingDinners"</span>, 
-    <span style="color: #a31515;">"Dinners/Page/{page}"</span>, 
-    MVC.Dinners.Index(<span style="color: blue;">null</span>)
+```c#
+routes.MapRoute(
+    "UpcomingDinners",
+    "Dinners/Page/{page}",
+    MVC.Dinners.Index(null)
 );
-</pre>
-</div>
+```
 
 #### 2.2.6 Html.BeginForm
 
@@ -266,10 +251,9 @@ Essentially, it&rsquo;s the same support as ActionLink() but for the BeginForm()
 
 Here is how you might use this:
 
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">using</span> (Html.BeginForm(MVC.Account.LogOn(), FormMethod.Post)) { ... }
-</pre>
-</div>
+```c#
+using (Html.BeginForm(MVC.Account.LogOn(), FormMethod.Post)) { ... }
+```
 
 Or if the action method takes parameters, you would pass them in the call. However, when you do this you need to make sure that you aren&rsquo;t also trying to pass those same parameters via the form (e.g. using a text box).
 
@@ -279,17 +263,15 @@ Generally, the rule of thumb is that this support works well when you&rsquo;re d
 
 These are new to MVC 2. See Phil Haack's [post](http://haacked.com/archive/2009/11/18/aspnetmvc2-render-action.aspx) about them for details.
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Html.Action(<span style="color: #a31515;">"Menu"</span>, <span style="color: blue;">new</span> { options = <span style="color: blue;">new</span> MenuOptions { Width=400, Height=500} })%&gt;
-</pre>
-</div>
+```c#
+<%= Html.Action("Menu", new { options = new MenuOptions { Width=400, Height=500} })%>
+```
 
 becomes
 
-<div style="color: black; background-color: white;">
-<pre>&lt;%= Html.Action(MVC.Home.Menu(<span style="color: blue;">new</span> MenuOptions { Width=400, Height=500})); %&gt;
-</pre>
-</div>
+```c#
+<%= Html.Action(MVC.Home.Menu(new MenuOptions { Width=400, Height=500})); %>
+```
 
 Same deal for Html.RenderAction.
 
