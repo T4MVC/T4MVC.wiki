@@ -345,18 +345,18 @@ One unfortunate thing is that for some reason, VS doesn&rsquo;t support intellis
 
 #### Support for MVC's script and style bundles
 
-Starting from MVC4, one can define "bundles" of scripts and stylesheets which are automatically combined and minified. However, magic strings are used to define the resource URLs. To eliminate them, follow steps 1 to 3 below.
+Starting from MVC4, one can define "bundles" of scripts and stylesheets which are automatically combined and minified. However, magic strings are used to define the resource URLs and the files included in each bundle. To eliminate them, follow steps 1 to 3 below.
 
-1. Add the following to your own code, which will extend T4MVC's static partial "Links.bundles.scripts" and "Links.bundles.styles" classes:
+1. Add the following to your own code, which will extend T4MVC's static partial "Links.Bundles.Scripts" and "Links.Bundles.Styles" classes:
 
 ```c#
   namespace Links {
-    public static partial class bundles {
-      public static partial class scripts {
+    public static partial class Bundles {
+      public static partial class Scripts {
         public static readonly string jquery = "~/scripts/jquery";
         public static readonly string jqueryui = "~/scripts/jqueryui";
       }
-      public static partial class styles {
+      public static partial class Styles {
         public static readonly string bootstrap = "~/styles/boostrap";
         public static readonly string theme = "~/styles/theme";
         public static readonly string common = "~/styles/common";
@@ -370,8 +370,9 @@ Notice how the magic strings are now defined in one place only, and are thus eas
 2. Use the following to add your bundles to the runtime:
 
 ```c#
-  bundles.Add(new ScriptBundle(Links.bundles.scripts.jquery).Include("~/scripts/jquery-{version}.js"));
-  bundles.Add(new StyleBundle(Links.bundles.styles.bootstrap).Include("~/styles/bootstrap*.css"));
+  bundles.Add(new ScriptBundle(Links.Bundles.Scripts.jquery).Include("~/scripts/jquery-{version}.js"));
+  bundles.Add(new StyleBundle(Links.Bundles.Styles.bootstrap).Include("~/styles/bootstrap*.css"));
+  bundles.Add(new StyleBundle(Links.Bundles.Styles.common).Include(Links.Bundles.Content.Assets.Site_css));
 ```
 
 3. Use the following to use a bundle in a cshtml layout/view:
@@ -380,6 +381,8 @@ Notice how the magic strings are now defined in one place only, and are thus eas
   @Scripts.Render(Links.bundles.scripts.jquery)
   @Styles.Render(Links.bundles.scripts.bootstrap)
 ```
+
+For a complete example, see `BundleConfig.cs` in the [sample app](https://github.com/T4MVC/T4MVC/blob/master/T4MVCHostMvcApp/App_Start/BundleConfig.cs)
 
 #### Support for Minified Javascript files
 
