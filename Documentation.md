@@ -10,7 +10,7 @@ To use it, simply install the T4MVC package using NuGet. You will get T4MVC.tt i
 
 The code in those generated files enable a whole range of scenarios, all relating to replacing unwanted literal strings with a strongly typed alternative. The documentation below gives a complete list of those scenarios.
 
-### 1.1 It's still just standard MVC under the cover
+### 1.1 It's still just standard MVC under the covers
 
 One key concept to understand about T4MVC is that it is just a thin layer over MVC. e.g. while it provides strong typing, in the end it's just putting values in a dictionary, and using standard MVC to generate the routes.
 
@@ -79,7 +79,7 @@ All of this is typically done by passing literal strings for #1 and #2, and an a
 <%= Html.ActionLink("Delete Dinner", "Delete", "Dinners", new { id = Model.DinnerID }, null)%>
 ```
 
-Here, "Delete" and "Dinners" are clear literal strings that we'd like to get rid of. But that's not all, as the paramter name 'id' is as much of a problem as those other two. Even though it doesn&rsquo;t look like a literal string, it very much is one in disguise. Don&rsquo;t let those anonymous objects fool you!
+Here, "Delete" and "Dinners" are clear literal strings that we'd like to get rid of. But that's not all, as the parameter name 'id' is as much of a problem as those other two. Even though it doesn&rsquo;t look like a literal string, it very much is one in disguise. Don&rsquo;t let those anonymous objects fool you!
 
 With T4MVC, you would instead write:
 
