@@ -144,7 +144,7 @@ Ok, we just covered that one above.
 <%= Url.Action(MVC.Dinners.Delete(Model.DinnerID))%>
 ```
 
-#### 2.2.2a Url.JavaScriptReplacableUrl
+#### 2.2.2a Url.JavaScriptReplaceableUrl
 
 Two use cases for the above. 
 
@@ -179,14 +179,14 @@ var myUrl=<%= Url.Action(MVC.Dinners.Display())%>
 
 The route will not be found - because there is not a route match (since dinnerId was not provided).
 
-**JavaScriptReplacableUrl solves both of these issues**
+**JavaScriptReplaceableUrl solves both of these issues**
 No matter which use case, you define a specific route for the action (constrained parameters or not)
 In the routing table you add:
 "Dinners/Display/{dinnerId}" - (constrain dinnerId if you want)
-**Note: You must define a specific route for JavaScriptReplacableUrl to work like this - it cannot work with 'default routes'. If it cannot find a matching route it behaves like Url.Action().**
+**Note: You must define a specific route for JavaScriptReplaceableUrl to work like this - it cannot work with 'default routes'. If it cannot find a matching route it behaves like Url.Action().**
 
 ```c#
-var myUrl=<%= Url.JavaScriptReplacableUrl(MVC.Dinners.Display())%>
+var myUrl=<%= Url.JavaScriptReplaceableUrl(MVC.Dinners.Display())%>
 //myUrl will be Dinners/Display/{dinnerId} 
 var myFinalUrl=myUrl.replace("{dinnerId}", dinnerId);   //this will have whatever route shape you defined in routing table!
 ```
